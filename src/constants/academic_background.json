@@ -89,59 +89,6 @@
     "createdAt": "2025-01-01T00:00:00Z"
   },
   {
-    "id": 9,
-    "title": "Predicting Tags Using Multiclass Classification",
-    "type": "Project",
-    "stack": [
-      "Python",
-      "Scikit-learn",
-      "NLP"
-    ],
-    "text": "Built a multiclass text classification model to predict tags from textual data using NLP preprocessing, feature engineering, and machine learning algorithms for automated label prediction.",
-    "code_link": "https://github.com/wafafatima66/Predicting-tags-using-multiclass-classification",
-    "createdAt": "2025-01-01T00:00:00Z"
-  },
-  {
-    "id": 10,
-    "title": "Astronomical Tabular Data Visualization",
-    "type": "Project",
-    "stack": [
-      "Python",
-      "Pandas",
-      "Matplotlib",
-      "Seaborn"
-    ],
-    "text": "Performed exploratory data analysis and visualization on astronomical tabular datasets, uncovering trends and patterns through statistical plots and visual analytics.",
-    "code_link": "https://github.com/wafafatima66/Astronomical-Tabular-Data-Visualization",
-    "createdAt": "2025-01-01T00:00:00Z"
-  },
-  {
-    "id": 11,
-    "title": "RNN-LSTM (TensorFlow)",
-    "type": "Project",
-    "stack": [
-      "Python",
-      "TensorFlow",
-      "LSTM"
-    ],
-    "text": "Developed a recurrent neural network using TensorFlow LSTM architecture for sequential data prediction, demonstrating time-series modeling and deep learning-based forecasting.",
-    "code_link": "https://github.com/wafafatima66/RNN-LSTM-TensorFlow",
-    "createdAt": "2025-01-01T00:00:00Z"
-  },
-  {
-    "id": 12,
-    "title": "Feedforward Neural Network for Diabetes Prediction",
-    "type": "Project",
-    "stack": [
-      "Python",
-      "TensorFlow",
-      "Neural Networks"
-    ],
-    "text": "Designed and trained a feedforward neural network for diabetes prediction using clinical data, applying supervised learning techniques for binary healthcare classification.",
-    "code_link": "https://github.com/wafafatima66/Feedforward-Neural-network-TensorFlow-Diabetes-Data",
-    "createdAt": "2025-01-01T00:00:00Z"
-  },
-  {
     "id": 13,
     "title": "Technical Skills",
     "type": "Skills",
