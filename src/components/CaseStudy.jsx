@@ -21,7 +21,7 @@ const Section = ({ index, heading, text, image, code, alt }) => (
       {text && <p className="mt-5 max-w-[62ch] text-[1.05rem] leading-relaxed text-[var(--h-muted)]">{text}</p>}
       {image && (
         <div className="mt-8 overflow-hidden rounded-[24px] bg-white shadow-[0_0_0_1px_rgba(31,33,33,0.1),0_24px_60px_-34px_rgba(31,33,33,0.4)]">
-          <img src={`/projects/${image}`} alt={alt} loading="lazy" className="h-auto w-full" />
+          <img src={`/project-images/${image}`} alt={alt} loading="lazy" className="h-auto w-full" />
         </div>
       )}
       {code && (
@@ -101,7 +101,7 @@ const CaseStudy = () => {
 
       {project.image && sections.length === 0 && (
         <motion.div {...reveal} className="mt-16 overflow-hidden rounded-[28px] shadow-[0_0_0_1px_rgba(31,33,33,0.1)]">
-          <img src={`/projects/${project.image}`} alt={project.company} className="h-auto w-full" />
+          <img src={`/project-images/${project.image}`} alt={project.company} className="h-auto w-full" />
         </motion.div>
       )}
 

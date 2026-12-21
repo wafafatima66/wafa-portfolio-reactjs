@@ -158,7 +158,7 @@ const FeaturedProject = () => {
                         <div className="relative group overflow-hidden border border-white/10 w-full h-[220px] sm:h-[260px] md:h-[320px] lg:h-[360px]">
                           {selectedProject.image ? (
                             <img
-                              src={`/projects/${selectedProject.image}`}
+                              src={`/project-images/${selectedProject.image}`}
                               alt="Project Preview"
                               className="w-full h-full object-cover transition-all duration-500"
                             />

@@ -118,7 +118,7 @@ const WorkExperienceDetail = () => {
               )}
               {s.image && (
                 <div className="mt-8 overflow-hidden rounded-[24px] bg-white shadow-[0_0_0_1px_rgba(31,33,33,0.1),0_24px_60px_-34px_rgba(31,33,33,0.4)]">
-                  <img src={`/projects/${s.image}`} alt={s.heading || experience.title} loading="lazy" className="h-auto w-full" />
+                  <img src={`/project-images/${s.image}`} alt={s.heading || experience.title} loading="lazy" className="h-auto w-full" />
                 </div>
               )}
             </div>
