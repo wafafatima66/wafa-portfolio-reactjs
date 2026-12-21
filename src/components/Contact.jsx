@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { FaArrowRight, FaGithub, FaLinkedinIn } from "react-icons/fa6";
+import { API_URL } from "../utils/api";
 
 const EMAIL = "fatima.amir.dev@gmail.com";
 
@@ -19,14 +20,16 @@ const Contact = () => {
     const data = new FormData(formEl);
 
     try {
-      const res = await fetch("/api/send-email", {
+      const res = await fetch(`${API_URL}/contact`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          subject: data.get("subject") || "New inquiry from portfolio",
           name: data.get("name"),
-          from: data.get("email"),
+          email: data.get("email"),
+          subject: data.get("subject") || "",
           message: data.get("message"),
+          // Honeypot: real visitors never see or fill this, bots usually do.
+          website: data.get("website") || "",
         }),
       });
       let json = null;
@@ -39,7 +42,12 @@ const Contact = () => {
         setStatus({ ok: true, error: null });
         formEl.reset();
       } else {
-        setStatus({ ok: false, error: json?.error || json?.message || "The message could not be sent. Please try again or email directly." });
+        // Laravel validation errors arrive as { message, errors: { field: [..] } }.
+        const firstField = json?.errors ? Object.values(json.errors)[0]?.[0] : null;
+        setStatus({
+          ok: false,
+          error: firstField || json?.message || "The message could not be sent. Please try again or email directly.",
+        });
       }
     } catch {
       setStatus({ ok: false, error: "The connection failed. Please try again or email directly." });
@@ -92,6 +100,12 @@ const Contact = () => {
           <label className="block">
             <span className="f-mono mb-2 block text-xs text-[var(--h-muted)]">Email</span>
             <input name="email" type="email" required autoComplete="email" placeholder="you@example.com" className={field} />
+          </label>
+        </div>
+        <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
+          <label>
+            Website
+            <input name="website" type="text" tabIndex={-1} autoComplete="off" />
           </label>
         </div>
         <label className="mt-4 block">

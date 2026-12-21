@@ -7,6 +7,7 @@ const ITEMS = [
   { id: "home", label: "Home", to: "/" },
   { id: "projects", label: "Projects", to: "/projects" },
   { id: "experience", label: "Experience", to: "/#experience" },
+  { id: "blog", label: "Blog", to: "/blog" },
   { id: "academic", label: "Academic", to: "/academic" },
 ];
 
@@ -14,6 +15,7 @@ const fromPath = (pathname) => {
   if (pathname === "/") return "home";
   if (pathname.startsWith("/projects") || pathname.startsWith("/casestudy")) return "projects";
   if (pathname.startsWith("/work")) return "experience";
+  if (pathname.startsWith("/blog")) return "blog";
   if (pathname.startsWith("/academic")) return "academic";
   return null;
 };
