@@ -18,13 +18,13 @@ const ProjectEntry = ({ item }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       whileHover={{ y: -4 }}
-      className="group relative bg-white p-8 rounded-2xl border border-gray-100 transition-all duration-500 hover:shadow-[0_20px_50px_rgba(0,0,0,0.05)] hover:border-blue-100"
+      className="group relative bg-white p-8 rounded-2xl border border-gray-100 transition-all duration-500 hover:shadow-[0_20px_50px_rgba(0,0,0,0.05)] hover:border-[#ffe3d6]"
     >
-      <div className="absolute left-0 top-8 bottom-8 w-[2px] bg-transparent group-hover:bg-blue-600 transition-all duration-500" />
+      <div className="absolute left-0 top-8 bottom-8 w-[2px] bg-transparent group-hover:bg-[#ff5a1f] transition-all duration-500" />
 
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
         <div className="flex-1">
-          <h3 className="text-2xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors duration-300">
+          <h3 className="text-2xl font-bold text-gray-900 group-hover:text-[#ff5a1f] transition-colors duration-300">
             {item.title}
           </h3>
 
@@ -33,7 +33,7 @@ const ProjectEntry = ({ item }) => {
               {stack.map((s, i) => (
                 <span
                   key={i}
-                  className="px-2 py-1 bg-blue-50 border border-blue-100 text-[10px] font-bold text-blue-700 uppercase rounded"
+                  className="px-2 py-1 bg-[#fff0e8] border border-[#ffe3d6] text-[10px] font-bold text-[#d9480f] uppercase rounded"
                 >
                   {s}
                 </span>
@@ -51,7 +51,7 @@ const ProjectEntry = ({ item }) => {
             href={codeLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-gray-400 hover:text-blue-600 transition-colors"
+            className="shrink-0 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-gray-400 hover:text-[#ff5a1f] transition-colors"
           >
             <FaCode /> Code{" "}
             <FaExternalLinkAlt className="text-[10px] opacity-60" />
@@ -86,16 +86,16 @@ const AcademicBackground = () => {
       : null;
 
   return (
-    <section className="bg-white py-24 px-6 text-[15px]">
+    <section className="py-24 px-6 text-[15px]">
       <div className="max-w-5xl mx-auto">
         {/* Section 1: Education */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-32">
           <div className="md:col-span-1">
             <div className="sticky top-24">
-              <h2 className="text-sm font-black tracking-[0.3em] text-blue-600 uppercase mb-4">
+              <h2 className="text-sm font-black tracking-[0.3em] text-[#ff5a1f] uppercase mb-4">
                 Academic Path
               </h2>
-              <div className="h-1 w-8 bg-blue-600 rounded-full" />
+              <div className="h-1 w-8 bg-[#ff5a1f] rounded-full" />
             </div>
           </div>
 
@@ -129,10 +129,10 @@ const AcademicBackground = () => {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mt-32">
             <div className="md:col-span-1">
               <div className="sticky top-24">
-                <h2 className="text-sm font-black tracking-[0.3em] text-blue-600 uppercase mb-4">
+                <h2 className="text-sm font-black tracking-[0.3em] text-[#ff5a1f] uppercase mb-4">
                   Research & Technical Projects
                 </h2>
-                <div className="h-1 w-8 bg-blue-600 rounded-full" />
+                <div className="h-1 w-8 bg-[#ff5a1f] rounded-full" />
               </div>
             </div>
 
@@ -209,22 +209,22 @@ const AcademicEntry = ({ item }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       whileHover={{ y: -4 }}
-      className={`group relative bg-white p-8 rounded-2xl border border-gray-100 transition-all duration-500 hover:shadow-[0_20px_50px_rgba(0,0,0,0.05)] hover:border-blue-100 ${isExam ? "bg-gradient-to-br from-white to-blue-50/20" : ""}`}
+      className={`group relative bg-white p-8 rounded-2xl border border-gray-100 transition-all duration-500 hover:shadow-[0_20px_50px_rgba(0,0,0,0.05)] hover:border-[#ffe3d6] ${isExam ? "bg-gradient-to-br from-white to-[#fff0e8]/20" : ""}`}
     >
       {/* Subtle Vertical Accent Line */}
-      <div className="absolute left-0 top-8 bottom-8 w-[2px] bg-transparent group-hover:bg-blue-600 transition-all duration-500" />
+      <div className="absolute left-0 top-8 bottom-8 w-[2px] bg-transparent group-hover:bg-[#ff5a1f] transition-all duration-500" />
 
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div className="flex-1">
           <div className="flex items-center gap-3 mb-2">
             <h3
-              className={`font-bold text-gray-900 group-hover:text-blue-600 transition-colors duration-300 ${isExam ? "text-3xl" : "text-2xl"}`}
+              className={`font-bold text-gray-900 group-hover:text-[#ff5a1f] transition-colors duration-300 ${isExam ? "text-3xl" : "text-2xl"}`}
             >
               {item.title}
             </h3>
             {item.result && (
               <span
-                className={`px-2 py-0.5 rounded font-bold uppercase tracking-tighter ${isExam ? "text-base bg-blue-600 text-white" : "text-xs bg-blue-50 text-blue-700"}`}
+                className={`px-2 py-0.5 rounded font-bold uppercase tracking-tighter ${isExam ? "text-base bg-[#ff5a1f] text-white" : "text-xs bg-[#fff0e8] text-[#d9480f]"}`}
               >
                 {item.result}
               </span>
@@ -232,7 +232,7 @@ const AcademicEntry = ({ item }) => {
           </div>
 
           {item.institution && (
-            <p className="text-blue-500 font-semibold text-base mb-4 flex items-center gap-2">
+            <p className="text-[#ff7a3c] font-semibold text-base mb-4 flex items-center gap-2">
               {isAward ? (
                 <FaAward className="text-gray-300" />
               ) : (
@@ -247,7 +247,7 @@ const AcademicEntry = ({ item }) => {
               part.toLowerCase() === "summa cum laude" ? (
                 <span
                   key={i}
-                  className="text-blue-600 font-bold bg-blue-50 px-1 rounded"
+                  className="text-[#ff5a1f] font-bold bg-[#fff0e8] px-1 rounded"
                 >
                   {part}
                 </span>
@@ -276,7 +276,7 @@ const AcademicEntry = ({ item }) => {
           )}
         </div>
 
-        <div className="flex items-center gap-4 text-gray-300 group-hover:text-blue-200 transition-colors">
+        <div className="flex items-center gap-4 text-gray-300 group-hover:text-[#ffd0b8] transition-colors">
           <FaAward className="text-3xl" />
         </div>
       </div>

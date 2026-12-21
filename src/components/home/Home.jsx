@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { MotionConfig, motion } from "framer-motion";
 import { FaArrowRight, FaGithub, FaInstagram, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 import projectsData from "../../constants/work_projects.json";
@@ -100,14 +100,15 @@ const Check = () => (
 );
 
 const Home = () => {
+  const location = useLocation();
+
+  // Jump to a section when the URL carries one, for example /#experience from another page.
   useEffect(() => {
-    const root = document.documentElement;
-    const prev = root.style.scrollBehavior;
-    root.style.scrollBehavior = "smooth";
-    return () => {
-      root.style.scrollBehavior = prev;
-    };
-  }, []);
+    if (!location.hash) return undefined;
+    const id = location.hash.slice(1);
+    const t = setTimeout(() => document.getElementById(id)?.scrollIntoView(), 120);
+    return () => clearTimeout(t);
+  }, [location.hash, location.key]);
 
   const pad = "px-6 md:px-[7vw]";
 
@@ -118,12 +119,12 @@ const Home = () => {
 
         {/* HERO */}
         <section className={`relative flex min-h-screen flex-col justify-between ${pad} pb-8 pt-28`}>
-          <div className="relative text-center">
+          <div className="relative flex flex-col items-center text-center">
             <motion.h1
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="f-display mx-auto max-w-[16ch] text-[clamp(3rem,9.5vw,9rem)] font-normal leading-[0.92]"
+              className="f-display mx-auto w-full max-w-[16ch] text-center text-[clamp(3rem,9.5vw,9rem)] font-normal leading-[0.92] [text-wrap:balance]"
             >
               Code, models and plans that <span className="f-serif">ship.</span>
             </motion.h1>
@@ -157,7 +158,7 @@ const Home = () => {
           <Row label="What I do">
             <ScrollLit
               className="f-display text-[clamp(2rem,4.8vw,4.6rem)] leading-[1.04]"
-              text="I build the *product*, train the *model* and run the *plan* that gets it shipped. One person across the whole *stack*."
+              text="I take a *product* from the first requirement to a tracked *release*, writing the *code*, training the *models* and running the *plan* around it."
             />
           </Row>
         </section>

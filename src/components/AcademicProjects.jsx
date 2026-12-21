@@ -79,7 +79,7 @@ const AcademicProjects = () => {
               <span key={idx}>
                 <span
                   className={
-                    isMainAuthor ? "text-blue-600 font-bold" : "text-gray-600"
+                    isMainAuthor ? "text-[#ff5a1f] font-bold" : "text-gray-600"
                   }
                 >
                   {author}
@@ -112,7 +112,7 @@ const AcademicProjects = () => {
               </span>
             )}
             {project.published && (
-              <span className="px-3 py-1 bg-blue-600 text-white text-[10px] font-bold uppercase tracking-widest rounded-sm">
+              <span className="px-3 py-1 bg-[#ff5a1f] text-white text-[10px] font-bold uppercase tracking-widest rounded-sm">
                 Published
               </span>
             )}
@@ -124,7 +124,7 @@ const AcademicProjects = () => {
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-400 hover:text-blue-600 transition-colors flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest"
+                className="text-gray-400 hover:text-[#ff5a1f] transition-colors flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest"
               >
                 <FaFileAlt className="text-xs" /> Publication
               </a>
@@ -134,7 +134,7 @@ const AcademicProjects = () => {
                 href={project.code_link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-400 hover:text-blue-600 transition-colors flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest"
+                className="text-gray-400 hover:text-[#ff5a1f] transition-colors flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest"
               >
                 <FaCode className="text-xs" /> Code
               </a>
@@ -146,11 +146,11 @@ const AcademicProjects = () => {
   };
 
   return (
-    <section className="relative  px-6 bg-white overflow-hidden">
+    <section className="relative px-6 overflow-hidden">
       <div className="relative z-10 max-w-5xl mx-auto">
         {/* Header Section */}
         <div className="mb-16">
-          <h1 className="text-5xl font-serif text-gray-900 mb-6">
+          <h1 className="text-5xl f-thin text-gray-900 mb-6">
             Publications
           </h1>
           <p className="text-gray-500 text-lg font-light">
@@ -162,10 +162,10 @@ const AcademicProjects = () => {
         {conferenceProjects.length > 0 && (
           <div className="mb-20">
             <div className="border-b border-gray-100 pb-2 mb-10 relative">
-              <h2 className="text-2xl font-serif text-gray-800 inline-block">
+              <h2 className="text-2xl f-thin text-gray-800 inline-block">
                 Conference Proceedings
               </h2>
-              <div className="absolute bottom-0 left-0 h-[2px] w-24 bg-blue-600" />
+              <div className="absolute bottom-0 left-0 h-[2px] w-24 bg-[#ff5a1f]" />
             </div>
 
             <div className="space-y-12">
@@ -180,10 +180,10 @@ const AcademicProjects = () => {
         {journalProjects.length > 0 && (
           <div className="mb-20">
             <div className="border-b border-gray-100 pb-2 mb-10 relative">
-              <h2 className="text-2xl font-serif text-gray-800 inline-block">
+              <h2 className="text-2xl f-thin text-gray-800 inline-block">
                 Journal Proceedings
               </h2>
-              <div className="absolute bottom-0 left-0 h-[2px] w-24 bg-blue-600" />
+              <div className="absolute bottom-0 left-0 h-[2px] w-24 bg-[#ff5a1f]" />
             </div>
 
             <div className="space-y-12">
@@ -197,7 +197,7 @@ const AcademicProjects = () => {
         {archiveProjects.length > 0 && (
           <div className="mt-20">
             <div className="border-b border-gray-100 pb-2 mb-8 relative">
-              <h2 className="text-xl font-serif text-gray-500 inline-block">
+              <h2 className="text-xl f-thin text-gray-500 inline-block">
                 Archive
               </h2>
             </div>
@@ -213,7 +213,7 @@ const AcademicProjects = () => {
                         href={project.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-gray-400 hover:text-blue-600 transition-colors flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest"
+                        className="text-gray-400 hover:text-[#ff5a1f] transition-colors flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest"
                       >
                         <FaFileAlt className="text-xs" /> Publication
                       </a>
@@ -223,7 +223,7 @@ const AcademicProjects = () => {
                         href={project.code_link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-gray-400 hover:text-blue-600 transition-colors flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest"
+                        className="text-gray-400 hover:text-[#ff5a1f] transition-colors flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest"
                       >
                         <FaCode className="text-xs" /> Code
                       </a>
