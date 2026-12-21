@@ -19,10 +19,27 @@ import Courses from "./components/Courses";
 import OngoingTasks from "./components/OngoingTasks";
 import WorkExperienceDetail from "./components/WorkExperienceDetail";
 import { useLocation } from "react-router-dom";
+import Home from "./components/home/Home";
+
+const ClassicHome = () => (
+  <div>
+    <CustomCursor />
+    <Hero />
+    <AboutMe />
+    <OngoingTasks />
+    <WorkExperience />
+    <Technologies />
+    <FeaturedProject />
+    <Courses />
+  </div>
+);
 
 const App = () => {
   const location = useLocation();
-  
+
+  // The redesigned homepage brings its own menu and footer, so it renders outside the shared shell.
+  if (location.pathname === "/") return <Home />;
+
   // Define which paths should NOT show the navbar/footer
   const isMinimalPage = location.pathname === "/academic";
 
@@ -32,19 +49,7 @@ const App = () => {
       {!isMinimalPage && <Navbar />}
 
       <Routes>
-        <Route path="/" element={
-            <div>
-              <CustomCursor />
-              <Hero />
-              <AboutMe />
-              <OngoingTasks />
-              <WorkExperience />
-              <Technologies />
-              <FeaturedProject />
-              <Courses />
-              {/* <Testimonial /> */}
-            </div>
-        } />
+        <Route path="/classic" element={<ClassicHome />} />
 
         <Route path="/projects" element={<Projects />} />
         <Route path="/academic" element={<AcademicMain />} />

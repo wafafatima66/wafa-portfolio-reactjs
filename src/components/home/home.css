@@ -1,0 +1,79 @@
+.home-root {
+  --h-bg: #fcfcff;
+  --h-ink: #1f2121;
+  --h-muted: #6b6e78;
+  --h-lilac: #a98bf2;
+  --h-lilac-soft: #efe9fd;
+  font-family: "DM Sans", system-ui, sans-serif;
+  background: var(--h-bg);
+  color: var(--h-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.home-root .f-serif {
+  font-family: "Instrument Serif", "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.home-root .f-display {
+  letter-spacing: -0.055em;
+  font-weight: 500;
+}
+
+.home-root .label {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--h-muted);
+}
+
+.home-root .label::before {
+  content: "\2731";
+  color: var(--h-lilac);
+  margin-right: 0.6rem;
+}
+
+.home-root .pill-glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--h-ink);
+  box-shadow: 0 0 0 1px rgba(169, 139, 242, 0.35), 0 10px 30px -14px rgba(169, 139, 242, 0.7);
+  transition: box-shadow 0.25s, transform 0.25s;
+  backdrop-filter: blur(8px);
+}
+
+.home-root .pill-glass:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1.5px rgba(169, 139, 242, 0.75), 0 16px 34px -14px rgba(169, 139, 242, 0.9);
+}
+
+.home-root .pill-dark {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 10px 30px -14px rgba(169, 139, 242, 0.6);
+}
+
+.home-root a:focus-visible,
+.home-root button:focus-visible {
+  outline: 2px solid var(--h-lilac);
+  outline-offset: 3px;
+}
+
+@keyframes home-scroll-cue {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+.home-root .scroll-cue { animation: home-scroll-cue 2.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .home-root .scroll-cue { animation: none; }
+}
