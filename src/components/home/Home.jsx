@@ -93,7 +93,7 @@ const Row = ({ label, children }) => (
 const Check = () => (
   <span
     aria-hidden="true"
-    className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[rgba(255,90,31,0.16)] text-[0.65rem] text-[#ff9468]"
+    className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#fff0e8] text-[0.65rem] text-[#d9480f]"
   >
     &#10003;
   </span>
@@ -194,24 +194,24 @@ const Home = () => {
               </div>
             </div>
 
-            <div className="grid gap-px overflow-hidden rounded-[28px] bg-white/12 shadow-[0_0_0_1px_var(--h-line)] md:grid-cols-2">
+            <div className="grid gap-px overflow-hidden rounded-[28px] bg-black/10 shadow-[0_0_0_1px_rgba(31,33,33,0.1)] md:grid-cols-2">
               {FEATURED.map((f, i) => (
-                <motion.div key={f.id} {...fadeUp} transition={{ ...fadeUp.transition, delay: (i % 2) * 0.1 }} className="bg-[var(--h-surface)]">
+                <motion.div key={f.id} {...fadeUp} transition={{ ...fadeUp.transition, delay: (i % 2) * 0.1 }} className="bg-white">
                   <Link
                     to={`/casestudy/${f.id}`}
-                    className="group relative flex h-full min-h-[400px] flex-col justify-between overflow-hidden p-8 transition-colors duration-300 hover:bg-[var(--h-surface-2)] md:p-10"
+                    className="group relative flex h-full min-h-[400px] flex-col justify-between overflow-hidden p-8 transition-colors duration-300 hover:bg-[#faf9f7] md:p-10"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-4">
                         <span className="f-mono text-xs text-[var(--h-muted)]">
                           {pad2(i + 1)} / {pad2(FEATURED.length)}
                         </span>
-                        <span className="rounded-full px-3 py-1 text-xs shadow-[0_0_0_1px_rgba(255,255,255,0.2)]">{f.kind}</span>
+                        <span className="rounded-full px-3 py-1 text-xs shadow-[0_0_0_1px_rgba(31,33,33,0.18)]">{f.kind}</span>
                       </div>
                       <h3 className="f-thin mt-8 text-[clamp(1.9rem,3vw,2.7rem)] leading-[1.05]">{f.project.company}</h3>
                       <ul className="mt-8 space-y-3">
                         {f.facts.map((fact) => (
-                          <li key={fact} className="flex gap-3 text-[0.95rem] leading-snug text-white/80">
+                          <li key={fact} className="flex gap-3 text-[0.95rem] leading-snug text-[var(--h-ink)]/80">
                             <Check />
                             {fact}
                           </li>
@@ -233,7 +233,7 @@ const Home = () => {
             <Row label="Experience">
               <ul>
                 {experience.map((e, i) => (
-                  <motion.li key={e.id} {...fadeUp} className="border-t border-white/12 last:border-b">
+                  <motion.li key={e.id} {...fadeUp} className="border-t border-black/10 last:border-b">
                     <Link
                       to={`/work/${e.id}`}
                       className="group grid items-center gap-x-8 gap-y-2 py-7 transition-[padding] duration-300 hover:pl-3 md:grid-cols-[48px_minmax(150px,24%)_1fr_auto]"
@@ -246,7 +246,7 @@ const Home = () => {
                       </span>
                       <span className="flex items-center gap-4">
                         {/present/i.test(e.date) && (
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[rgba(255,90,31,0.16)] px-2.5 py-1 text-[0.7rem] font-medium text-[#ff9468]">
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fff0e8] px-2.5 py-1 text-[0.7rem] font-medium text-[#d9480f]">
                             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#ff5a1f]" /> Current
                           </span>
                         )}
@@ -269,7 +269,7 @@ const Home = () => {
                 </Link>
               </div>
             </div>
-            <div className="grid gap-px overflow-hidden rounded-[28px] bg-white/12 shadow-[0_0_0_1px_var(--h-line)] md:grid-cols-2">
+            <div className="grid gap-px overflow-hidden rounded-[28px] bg-black/10 shadow-[0_0_0_1px_rgba(31,33,33,0.1)] md:grid-cols-2">
               {papers.map((p, i) => (
                 <motion.a
                   key={p.id}
@@ -278,7 +278,7 @@ const Home = () => {
                   href={p.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative flex min-h-[280px] flex-col justify-between overflow-hidden bg-[var(--h-surface)] p-8 transition-colors duration-300 hover:bg-[var(--h-surface-2)] md:p-10"
+                  className="group relative flex min-h-[280px] flex-col justify-between overflow-hidden bg-white p-8 transition-colors duration-300 hover:bg-[#faf9f7] md:p-10"
                 >
                   <p className="f-mono text-xs text-[var(--h-muted)]">
                     {p.publication?.publisher} &middot; {p.publication?.type} &middot; {p.publication?.year}

@@ -1,17 +1,12 @@
 .home-root {
-  --h-bg: #171919;
-  --h-bg-2: #1f2121;
-  --h-surface: #1d1f1f;
-  --h-surface-2: #252828;
-  --h-line: rgba(255, 255, 255, 0.12);
-  --h-ink: #f3f2ef;
-  --h-muted: rgba(243, 242, 239, 0.58);
+  --h-bg: #fbfbfa;
+  --h-ink: #1f2121;
+  --h-muted: #6b6e78;
   --h-accent: #ff5a1f;
-  --h-accent-soft: rgba(255, 90, 31, 0.16);
+  --h-accent-soft: #fff0e8;
   font-family: "DM Sans", system-ui, sans-serif;
   background: var(--h-bg);
   color: var(--h-ink);
-  color-scheme: dark;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -73,9 +68,9 @@
   gap: 0.6rem;
   padding: 0.85rem 1.6rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.75);
   color: var(--h-ink);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 0 1px rgba(31, 33, 33, 0.12), 0 10px 30px -14px rgba(31, 33, 33, 0.25);
   transition: box-shadow 0.25s, transform 0.25s;
   backdrop-filter: blur(8px);
 }

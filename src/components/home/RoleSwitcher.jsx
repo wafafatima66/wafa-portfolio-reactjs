@@ -46,20 +46,20 @@ const TOTAL = ROLES.length * PER_ROLE;
 const Status = ({ state, live }) => {
   if (state === "done")
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-[rgba(70,200,130,0.14)] px-2.5 py-1 text-[0.7rem] font-medium text-[#6fdca5]">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e8f6ee] px-2.5 py-1 text-[0.7rem] font-medium text-[#1f7a4a]">
         <span aria-hidden="true">&#10003;</span> Done
       </span>
     );
   if (state === "active")
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-[rgba(255,90,31,0.16)] px-2.5 py-1 text-[0.7rem] font-medium text-[#ff9468]">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fff0e8] px-2.5 py-1 text-[0.7rem] font-medium text-[#d9480f]">
         <span className={`h-1.5 w-1.5 rounded-full bg-[#ff5a1f] ${live ? "animate-pulse" : ""}`} />
         {live ? "Now" : "Selected"}
       </span>
     );
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/8 px-2.5 py-1 text-[0.7rem] font-medium text-[var(--h-muted)]">
-      <span className="h-1.5 w-1.5 rounded-full bg-white/30" /> Waiting
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-black/5 px-2.5 py-1 text-[0.7rem] font-medium text-[var(--h-muted)]">
+      <span className="h-1.5 w-1.5 rounded-full bg-black/25" /> Waiting
     </span>
   );
 };
@@ -100,16 +100,16 @@ const RoleSwitcher = () => {
           ref={cardRef}
           onMouseMove={onMove}
           style={{ "--mx": "50%", "--my": "0px" }}
-          className="relative overflow-hidden rounded-[32px] bg-[var(--h-surface)] p-3 shadow-[0_0_0_1px_var(--h-line)] md:p-5"
+          className="relative overflow-hidden rounded-[32px] bg-[#f4f3f0] p-3 shadow-[0_0_0_1px_rgba(31,33,33,0.1)] md:p-5"
         >
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
-            style={{ background: "radial-gradient(420px circle at var(--mx) var(--my), rgba(255,90,31,0.1), transparent 65%)" }}
+            style={{ background: "radial-gradient(420px circle at var(--mx) var(--my), rgba(255,90,31,0.09), transparent 65%)" }}
           />
 
           <div className="relative flex flex-wrap items-center justify-between gap-3">
-            <div role="tablist" aria-label="Roles" onKeyDown={onTabKey} className="flex flex-wrap gap-1 rounded-full bg-white/6 p-1">
+            <div role="tablist" aria-label="Roles" onKeyDown={onTabKey} className="flex flex-wrap gap-1 rounded-full bg-white/70 p-1">
               {ROLES.map((r, i) => (
                 <button
                   key={r.id}
@@ -125,7 +125,7 @@ const RoleSwitcher = () => {
                     <motion.span
                       layoutId="role-pill"
                       transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                      className="absolute inset-0 rounded-full bg-[#383b3b] shadow-[0_2px_10px_-3px_rgba(0,0,0,0.5)]"
+                      className="absolute inset-0 rounded-full bg-white shadow-[0_2px_10px_-3px_rgba(31,33,33,0.25)]"
                     />
                   )}
                   <span className={`relative ${role === i ? "font-medium" : "text-[var(--h-muted)]"}`}>{r.label}</span>
@@ -155,7 +155,7 @@ const RoleSwitcher = () => {
                 </div>
                 <ul className="flex flex-wrap gap-2">
                   {current.chips.map((c) => (
-                    <li key={c} className="rounded-full bg-white/6 px-3 py-1 text-xs shadow-[0_0_0_1px_var(--h-line)]">
+                    <li key={c} className="rounded-full bg-white px-3 py-1 text-xs shadow-[0_0_0_1px_rgba(31,33,33,0.08)]">
                       {c}
                     </li>
                   ))}
@@ -166,12 +166,12 @@ const RoleSwitcher = () => {
                 {current.steps.map((s, i) => {
                   const state = step > i ? "done" : step === i ? "active" : "waiting";
                   const open = state === "active";
-                  const cta = "mt-3 inline-flex items-center gap-2 text-sm font-medium text-[#ff9468] hover:underline";
+                  const cta = "mt-3 inline-flex items-center gap-2 text-sm font-medium text-[#d9480f] hover:underline";
                   return (
                     <li
                       key={s.title}
-                      className={`overflow-hidden rounded-2xl bg-[var(--h-surface-2)] transition-all duration-300 ${
-                        open ? "shadow-[0_0_0_1.5px_rgba(255,90,31,0.6),0_16px_34px_-22px_rgba(255,90,31,0.6)]" : "opacity-70 shadow-[0_0_0_1px_var(--h-line)] hover:opacity-100"
+                      className={`overflow-hidden rounded-2xl bg-white transition-all duration-300 ${
+                        open ? "shadow-[0_0_0_1.5px_rgba(255,90,31,0.6),0_16px_34px_-22px_rgba(255,90,31,0.6)]" : "opacity-75 shadow-[0_0_0_1px_rgba(31,33,33,0.07)] hover:opacity-100"
                       }`}
                     >
                       <button type="button" aria-expanded={open} onClick={() => goTo(role * PER_ROLE + i)} className="block w-full p-4 text-left">
