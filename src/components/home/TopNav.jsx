@@ -53,26 +53,26 @@ const TopNav = () => {
       <div className="pointer-events-auto relative">
         <nav
           aria-label="Site menu"
-          className="flex items-center gap-2 rounded-full bg-white/80 p-1.5 pl-5 shadow-[0_0_0_1px_rgba(31,33,33,0.06),0_12px_34px_-14px_rgba(31,33,33,0.3)] backdrop-blur-xl"
+          className="flex items-center gap-2 rounded-full bg-[#232525]/85 p-1.5 pl-5 text-[var(--h-ink)] shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_14px_34px_-14px_rgba(0,0,0,0.7)] backdrop-blur-xl"
         >
           <a href="#top" className="mr-2 flex items-center text-[1.05rem] font-medium tracking-tight">
             fatima<span className="ml-0.5 h-1.5 w-1.5 rounded-full bg-[#ff5a1f]" />
           </a>
 
-          <ul className="hidden items-center gap-0.5 rounded-full bg-[#f1f1ef] p-1 md:flex">
+          <ul className="hidden items-center gap-0.5 rounded-full bg-white/8 p-1 md:flex">
             {TABS.map((t) => (
               <li key={t.id} className="relative">
                 {active === t.id && (
                   <motion.span
                     layoutId="nav-active"
                     transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                    className="absolute inset-0 rounded-full bg-white shadow-[0_2px_8px_-2px_rgba(31,33,33,0.18)]"
+                    className="absolute inset-0 rounded-full bg-[#383b3b] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.5)]"
                   />
                 )}
                 <a
                   href={`#${t.id}`}
                   className={`relative block rounded-full px-4 py-2 text-sm transition-colors ${
-                    active === t.id ? "text-[#ff5a1f]" : "text-[var(--h-ink)]/75 hover:text-[var(--h-ink)]"
+                    active === t.id ? "text-[#ff8a5c]" : "text-white/70 hover:text-white"
                   }`}
                 >
                   {t.label}
@@ -86,7 +86,7 @@ const TopNav = () => {
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
-            className="rounded-full bg-[#f1f1ef] px-4 py-2.5 text-sm md:hidden"
+            className="rounded-full bg-white/8 px-4 py-2.5 text-sm md:hidden"
           >
             {open ? "Close" : "Menu"}
           </button>
@@ -102,14 +102,14 @@ const TopNav = () => {
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              className="absolute left-0 right-0 top-full mt-2 rounded-3xl bg-white/95 p-3 shadow-[0_0_0_1px_rgba(31,33,33,0.06),0_18px_40px_-16px_rgba(31,33,33,0.35)] backdrop-blur-xl md:hidden"
+              className="absolute left-0 right-0 top-full mt-2 rounded-3xl bg-[#232525]/95 p-3 text-white shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_18px_40px_-16px_rgba(0,0,0,0.8)] backdrop-blur-xl md:hidden"
             >
               {TABS.map((t) => (
                 <li key={t.id}>
                   <a
                     href={`#${t.id}`}
                     onClick={() => setOpen(false)}
-                    className={`block rounded-2xl px-4 py-3 text-sm ${active === t.id ? "bg-[#f1f1ef] text-[#ff5a1f]" : ""}`}
+                    className={`block rounded-2xl px-4 py-3 text-sm ${active === t.id ? "bg-white/8 text-[#ff8a5c]" : ""}`}
                   >
                     {t.label}
                   </a>
