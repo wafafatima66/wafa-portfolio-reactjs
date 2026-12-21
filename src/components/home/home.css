@@ -1,9 +1,9 @@
 .home-root {
-  --h-bg: #fcfcff;
+  --h-bg: #fbfbfa;
   --h-ink: #1f2121;
   --h-muted: #6b6e78;
-  --h-lilac: #a98bf2;
-  --h-lilac-soft: #efe9fd;
+  --h-accent: #ff5a1f;
+  --h-accent-soft: #fff0e8;
   font-family: "DM Sans", system-ui, sans-serif;
   background: var(--h-bg);
   color: var(--h-ink);
@@ -58,7 +58,7 @@
 
 .home-root .label::before {
   content: "\2731";
-  color: var(--h-lilac);
+  color: var(--h-accent);
   margin-right: 0.6rem;
 }
 
@@ -70,25 +70,25 @@
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.75);
   color: var(--h-ink);
-  box-shadow: 0 0 0 1px rgba(169, 139, 242, 0.35), 0 10px 30px -14px rgba(169, 139, 242, 0.7);
+  box-shadow: 0 0 0 1px rgba(31, 33, 33, 0.12), 0 10px 30px -14px rgba(31, 33, 33, 0.25);
   transition: box-shadow 0.25s, transform 0.25s;
   backdrop-filter: blur(8px);
 }
 
 .home-root .pill-glass:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 0 1.5px rgba(169, 139, 242, 0.75), 0 16px 34px -14px rgba(169, 139, 242, 0.9);
+  box-shadow: 0 0 0 1.5px rgba(255, 90, 31, 0.6), 0 16px 34px -14px rgba(255, 90, 31, 0.35);
 }
 
 .home-root .pill-dark {
   background: rgba(255, 255, 255, 0.08);
   color: #fff;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 10px 30px -14px rgba(169, 139, 242, 0.6);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
 }
 
 .home-root a:focus-visible,
 .home-root button:focus-visible {
-  outline: 2px solid var(--h-lilac);
+  outline: 2px solid var(--h-accent);
   outline-offset: 3px;
 }
 

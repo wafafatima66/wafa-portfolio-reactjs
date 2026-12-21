@@ -6,6 +6,7 @@ import { FaArrowRight } from "react-icons/fa6";
 const TABS = [
   { id: "about", label: "About" },
   { id: "roles", label: "Roles" },
+  { id: "how", label: "Process" },
   { id: "work", label: "Work" },
   { id: "experience", label: "Experience" },
   { id: "research", label: "Research" },
@@ -55,10 +56,10 @@ const TopNav = () => {
           className="flex items-center gap-2 rounded-full bg-white/80 p-1.5 pl-5 shadow-[0_0_0_1px_rgba(31,33,33,0.06),0_12px_34px_-14px_rgba(31,33,33,0.3)] backdrop-blur-xl"
         >
           <a href="#top" className="mr-2 flex items-center text-[1.05rem] font-medium tracking-tight">
-            fatima<span className="ml-0.5 h-1.5 w-1.5 rounded-full bg-[var(--h-lilac)]" />
+            fatima<span className="ml-0.5 h-1.5 w-1.5 rounded-full bg-[#ff5a1f]" />
           </a>
 
-          <ul className="hidden items-center gap-0.5 rounded-full bg-[#f1f0f6] p-1 md:flex">
+          <ul className="hidden items-center gap-0.5 rounded-full bg-[#f1f1ef] p-1 md:flex">
             {TABS.map((t) => (
               <li key={t.id} className="relative">
                 {active === t.id && (
@@ -85,7 +86,7 @@ const TopNav = () => {
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
-            className="rounded-full bg-[#f1f0f6] px-4 py-2.5 text-sm md:hidden"
+            className="rounded-full bg-[#f1f1ef] px-4 py-2.5 text-sm md:hidden"
           >
             {open ? "Close" : "Menu"}
           </button>
@@ -108,7 +109,7 @@ const TopNav = () => {
                   <a
                     href={`#${t.id}`}
                     onClick={() => setOpen(false)}
-                    className={`block rounded-2xl px-4 py-3 text-sm ${active === t.id ? "bg-[#f1f0f6] text-[#ff5a1f]" : ""}`}
+                    className={`block rounded-2xl px-4 py-3 text-sm ${active === t.id ? "bg-[#f1f1ef] text-[#ff5a1f]" : ""}`}
                   >
                     {t.label}
                   </a>

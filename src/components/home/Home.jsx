@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { MotionConfig, animate, motion, useInView, useReducedMotion } from "framer-motion";
+import { MotionConfig, motion } from "framer-motion";
 import { FaArrowRight, FaGithub, FaInstagram, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 import projectsData from "../../constants/work_projects.json";
 import experienceData from "../../constants/work_experience.json";
@@ -8,7 +8,7 @@ import academicData from "../../constants/academic_projects.json";
 import ScrollLit from "./ScrollLit";
 import TopNav from "./TopNav";
 import RoleSwitcher from "./RoleSwitcher";
-import Waves from "./Waves";
+import HowIWork from "./HowIWork";
 import "./home.css";
 
 // Short, verified facts per project, taken from each case study.
@@ -58,13 +58,6 @@ const papers = academicData
   .filter((p) => p.published === true && p.link)
   .sort((a, b) => (b.publication?.year ?? 0) - (a.publication?.year ?? 0));
 
-const STEPS = [
-  { word: "look", note: "Flag unclear requirements before they turn into tasks." },
-  { word: "model", note: "Compare options on evidence, like five salary models scored on MAE and R\u00b2." },
-  { word: "build", note: "Write the code myself, across PHP, Laravel, React and Python." },
-  { word: "review", note: "Log every release and trace each bug to the pull request that fixed it." },
-];
-
 const COUNTS = [
   { value: experience.length, label: "Roles held" },
   { value: projectsData.filter((p) => p.story_sections?.length).length, label: "Case studies" },
@@ -88,21 +81,6 @@ const fadeUp = {
 
 const pad2 = (n) => String(n).padStart(2, "0");
 
-const CountUp = ({ to }) => {
-  const ref = useRef(null);
-  const still = useReducedMotion();
-  const inView = useInView(ref, { once: true, margin: "-10%" });
-  const [n, setN] = useState(still ? to : 0);
-
-  useEffect(() => {
-    if (!inView || still) return undefined;
-    const controls = animate(0, to, { duration: 1.6, ease: "easeOut", onUpdate: (v) => setN(Math.round(v)) });
-    return () => controls.stop();
-  }, [inView, still, to]);
-
-  return <span ref={ref}>{n}</span>;
-};
-
 const Label = ({ children, className = "" }) => <p className={`label ${className}`}>{children}</p>;
 
 const Row = ({ label, children }) => (
@@ -115,7 +93,7 @@ const Row = ({ label, children }) => (
 const Check = () => (
   <span
     aria-hidden="true"
-    className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[var(--h-lilac-soft)] text-[0.65rem] text-[#7a5ad6]"
+    className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#fff0e8] text-[0.65rem] text-[#d9480f]"
   >
     &#10003;
   </span>
@@ -140,11 +118,6 @@ const Home = () => {
 
         {/* HERO */}
         <section className={`relative flex min-h-screen flex-col justify-between ${pad} pb-8 pt-28`}>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-[44%] h-[520px] w-[820px] max-w-[110vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(169,139,242,0.16),transparent)]"
-          />
-
           <div className="relative text-center">
             <motion.h1
               initial={{ opacity: 0, y: 40 }}
@@ -203,45 +176,15 @@ const Home = () => {
         {/* HOW I WORK (dark) */}
         <section
           id="how"
-          className={`relative z-10 -mt-14 overflow-hidden rounded-t-[40px] bg-[#1f2121] py-32 pb-48 text-white md:rounded-t-[64px] md:py-44 md:pb-60 ${pad}`}
+          className={`relative z-10 -mt-14 rounded-t-[40px] bg-[#1f2121] py-32 pb-48 text-white md:rounded-t-[64px] md:py-44 md:pb-60 ${pad}`}
         >
-          <Waves />
-          <div className="relative">
-            <Row label="How I work">
-              <ScrollLit
-                className="f-display text-[clamp(2rem,4.8vw,4.6rem)] leading-[1.04]"
-                text="I *look* closely at the problem, *model* the data and the workflow, *build* the solution and *review* what it changed."
-              />
-            </Row>
-
-            <div className="mt-28 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
-              {STEPS.map((s, i) => (
-                <motion.div key={s.word} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.1 }}>
-                  <p className="f-serif text-[clamp(2.4rem,4vw,3.6rem)] leading-none">{s.word}</p>
-                  <motion.span
-                    initial={{ scaleY: 0 }}
-                    whileInView={{ scaleY: 1 }}
-                    viewport={{ once: true, margin: "-60px" }}
-                    transition={{ duration: 1.1, delay: 0.3 + i * 0.12, ease: "easeOut" }}
-                    style={{ originY: 0, height: 56 + i * 22 }}
-                    className="mt-5 block w-px bg-white/30"
-                  />
-                  <p className="mt-5 max-w-[26ch] text-sm leading-relaxed text-white/60">{s.note}</p>
-                </motion.div>
-              ))}
-            </div>
-
-            <div className="mt-32 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-              {COUNTS.map((c) => (
-                <div key={c.label}>
-                  <p className="f-serif text-[clamp(4rem,8vw,7rem)] leading-none">
-                    <CountUp to={c.value} />
-                  </p>
-                  <p className="label mt-4 !text-white/50 before:!hidden">{c.label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+          <Row label="How I work">
+            <ScrollLit
+              className="f-display text-[clamp(2rem,4.8vw,4.6rem)] leading-[1.04]"
+              text="I *look* closely at the problem, *model* the data and the workflow, *build* the solution and *review* what it changed."
+            />
+          </Row>
+          <HowIWork counts={COUNTS} />
         </section>
 
         {/* WORK + EXPERIENCE + RESEARCH (light) */}
@@ -262,14 +205,14 @@ const Home = () => {
                 <motion.div key={f.id} {...fadeUp} transition={{ ...fadeUp.transition, delay: (i % 2) * 0.1 }} className="bg-white">
                   <Link
                     to={`/casestudy/${f.id}`}
-                    className="group relative flex h-full min-h-[400px] flex-col justify-between overflow-hidden p-8 transition-colors duration-300 hover:bg-[#faf8ff] md:p-10"
+                    className="group relative flex h-full min-h-[400px] flex-col justify-between overflow-hidden p-8 transition-colors duration-300 hover:bg-[#faf9f7] md:p-10"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-4">
                         <span className="f-mono text-xs text-[var(--h-muted)]">
                           {pad2(i + 1)} / {pad2(FEATURED.length)}
                         </span>
-                        <span className="rounded-full px-3 py-1 text-xs shadow-[0_0_0_1px_rgba(169,139,242,0.45)]">{f.kind}</span>
+                        <span className="rounded-full px-3 py-1 text-xs shadow-[0_0_0_1px_rgba(31,33,33,0.18)]">{f.kind}</span>
                       </div>
                       <h3 className="f-thin mt-8 text-[clamp(1.9rem,3vw,2.7rem)] leading-[1.05]">{f.project.company}</h3>
                       <ul className="mt-8 space-y-3">
@@ -313,7 +256,7 @@ const Home = () => {
                             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#ff5a1f]" /> Current
                           </span>
                         )}
-                        <FaArrowRight className="hidden text-sm text-[var(--h-lilac)] opacity-0 transition-opacity group-hover:opacity-100 md:block" />
+                        <FaArrowRight className="hidden text-sm text-[#ff5a1f] opacity-0 transition-opacity group-hover:opacity-100 md:block" />
                       </span>
                     </Link>
                   </motion.li>
@@ -341,7 +284,7 @@ const Home = () => {
                   href={p.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative flex min-h-[280px] flex-col justify-between overflow-hidden bg-white p-8 transition-colors duration-300 hover:bg-[#faf8ff] md:p-10"
+                  className="group relative flex min-h-[280px] flex-col justify-between overflow-hidden bg-white p-8 transition-colors duration-300 hover:bg-[#faf9f7] md:p-10"
                 >
                   <p className="f-mono text-xs text-[var(--h-muted)]">
                     {p.publication?.publisher} &middot; {p.publication?.type} &middot; {p.publication?.year}
@@ -360,9 +303,8 @@ const Home = () => {
         {/* CONTACT (dark) */}
         <section
           id="contact"
-          className={`relative z-30 -mt-14 overflow-hidden rounded-t-[40px] bg-[#1f2121] pb-24 pt-32 text-white md:rounded-t-[64px] md:pt-44 ${pad}`}
+          className={`relative z-30 -mt-14 rounded-t-[40px] bg-[#1f2121] pb-24 pt-32 text-white md:rounded-t-[64px] md:pt-44 ${pad}`}
         >
-          <Waves />
           <div className="relative">
             <Row label="Contact">
               <ScrollLit
