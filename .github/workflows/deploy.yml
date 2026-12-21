@@ -25,12 +25,12 @@ jobs:
 
       - run: npm run build
 
-      # Uploads dist/ over SSH. --delete removes old files, but never the
-      # hosting's own folders (.well-known, cgi-bin) or files outside the site.
+      # Uploads dist/ over SSH. Files already on the host are left alone (no --delete);
+      # add --delete to the switches later once the folder is known to be clean.
       - name: Upload to hosting
         uses: burnett01/rsync-deployments@7.0.1
         with:
-          switches: -avzr --delete --exclude=.well-known --exclude=cgi-bin
+          switches: -avzr --exclude=.well-known --exclude=cgi-bin
           path: dist/
           remote_path: ${{ secrets.DEPLOY_PATH }}
           remote_host: ${{ secrets.DEPLOY_HOST }}
