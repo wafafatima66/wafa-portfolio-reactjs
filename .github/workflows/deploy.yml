@@ -24,9 +24,6 @@ jobs:
       - run: npm ci
 
       - run: npm run build
-        env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
 
       # Uploads dist/ over SSH. --delete removes old files, but never the
       # hosting's own folders (.well-known, cgi-bin) or files outside the site.
